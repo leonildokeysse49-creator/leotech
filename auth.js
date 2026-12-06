@@ -96,9 +96,11 @@
     );
     var destination = inSubdirectory ? "../index.html" : "index.html";
 
-    window.location.replace(
-      new URL(destination, window.location.href).href
-    );
+    // CORREÇÃO: Adiciona ?v=timestamp para quebrar o cache do navegador
+    var url = new URL(destination, window.location.href);
+    url.searchParams.set('v', Date.now());
+
+    window.location.replace(url.href);
   }
 
   window.LeotechAuth = {

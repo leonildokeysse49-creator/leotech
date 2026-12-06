@@ -1,4 +1,3 @@
-
 (function () {
   "use strict";
   var STORAGE_KEY = "leotech_lang";
@@ -200,6 +199,9 @@
 
         logoutBtn.disabled = true;
 
+        // CORREÇÃO: Feedback visual imediato
+        logoutBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>A sair...</span>';
+
         try {
           if (window.LeotechAuth) {
             await window.LeotechAuth.logout();
@@ -208,7 +210,9 @@
           }
         } catch (err) {
           console.error("Erro ao terminar sessão:", err);
+          // Restaura o botão em caso de erro
           logoutBtn.disabled = false;
+          logoutBtn.innerHTML = '<i class="fa-solid fa-right-from-bracket"></i> <span data-i18n="user.logout">Sair</span>';
         }
       });
     } else {
